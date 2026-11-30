@@ -53,6 +53,11 @@ dotnet test E2e4.Chess.Fics.Client.slnx
 
 See [SECURITY.md](https://github.com/th3snark/E2e4.Chess.Fics.Client/blob/master/SECURITY.md) to report a vulnerability.
 
+## Support
+
+The library is free to use. If it is useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/th3snark) or
+[buy me a coffee](https://buymeacoffee.com/th3snark); it is a voluntary tip and nothing is given in return.
+
 ## Licence
 
 MIT, see [LICENSE](https://github.com/th3snark/E2e4.Chess.Fics.Client/blob/master/LICENSE). The library has no dependency on any GPL
