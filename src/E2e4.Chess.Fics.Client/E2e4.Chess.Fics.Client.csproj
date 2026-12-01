@@ -1,12 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <!-- The one source of the version: the package, the assembly and file versions and the release tag (v<Version>) all follow it.
+         eng/Check-Version.ps1 checks this in CI and when publishing. A prerelease is written 1.3.0-preview.1. -->
+    <Version>1.2.1</Version>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Product>E2e4 FICS Client</Product>
     <Description>Cross-platform client library for the Free Internet Chess Server (FICS): framing, typed message parsing, style-12 boards and an optional pluggable timeseal codec. Unofficial; not affiliated with FICS.</Description>
     <PackageTags>chess;fics;freechess;telnet;style12;timeseal</PackageTags>
-    <PackageReleaseNotes>See https://github.com/th3snark/E2e4.Chess.Fics.Client/releases for what changed in each version.</PackageReleaseNotes>
+    <PackageReleaseNotes>See https://github.com/th3snark/E2e4.Chess.Fics.Client/blob/master/CHANGELOG.md for what changed in each version.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>

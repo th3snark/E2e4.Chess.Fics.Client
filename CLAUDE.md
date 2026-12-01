@@ -40,5 +40,14 @@ dotnet format whitespace E2e4.Chess.Fics.Client.slnx --verify-no-changes   # CRL
 
 ## Releasing
 
-Pushing a `vX.Y.Z` tag runs `.github/workflows/publish.yml` (test, pack, push to nuget.org). The csproj intentionally has no fixed `Version`.
-Do not tag or publish without the owner's say-so.
+The standard E2e4 library release process, the same in every E2e4 library on nuget.org:
+
+- `<Version>` in `src/E2e4.Chess.Fics.Client/E2e4.Chess.Fics.Client.csproj` is the one source of the version. `eng/Check-Version.ps1`
+  checks it against `CHANGELOG.md`, the release tags and the packed `.nupkg` in CI, and against the tag in `publish.yml`.
+- Note user-visible changes under `## [Unreleased]` in `CHANGELOG.md` as they are made.
+- Prepare a release in a pull request: set `<Version>` (SemVer; a prerelease is `1.3.0-preview.1`) and turn `## [Unreleased]` into
+  `## [<Version>] - <date>`, with an empty `## [Unreleased]` above it. `gh workflow run codeql.yml --ref <branch>` scans it beforehand.
+- **Never create or push a release tag without the owner's go-ahead for that version**: nuget.org cannot delete a version. After it,
+  merge the pull request, tag the merge commit `v<Version>` and push the tag.
+- `publish.yml` then runs CodeQL (a finding stops the release), waits for the owner's approval in the `nuget` environment, checks the
+  tag and that the version is not on nuget.org yet, tests, packs and pushes with Trusted Publishing.
